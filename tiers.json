@@ -1,0 +1,126 @@
+{
+  "mode": "normal",
+  "tiers": {
+    "fast": {
+      "model": "opencode/big-pickle",
+      "costRatio": 1,
+      "cap": 8,
+      "thresholds": {
+        "min": 0,
+        "max": 2000
+      }
+    },
+    "medium": {
+      "model": "llama.cpp/Nex-N2-mini",
+      "costRatio": 5,
+      "cap": 12,
+      "thresholds": {
+        "min": 2000,
+        "max": 10000
+      }
+    },
+    "heavy": {
+      "model": "llama.cpp/Nex-N2-mini",
+      "costRatio": 20,
+      "cap": 20,
+      "thresholds": {
+        "min": 10000,
+        "max": null
+      }
+    }
+  },
+  "modes": {
+    "normal": {
+      "description": "Balanced routing: fast for search, medium for implementation, heavy for architecture/debug",
+      "defaultTier": "medium"
+    },
+    "budget": {
+      "description": "Cost-first: prefer @fast whenever possible",
+      "defaultTier": "fast"
+    },
+    "quality": {
+      "description": "Quality-first: prefer @medium and @heavy over @fast",
+      "defaultTier": "medium"
+    },
+    "deep": {
+      "description": "Depth-first: route architecture and debug tasks to @heavy",
+      "defaultTier": "heavy"
+    }
+  },
+  "taskPatterns": {
+    "fast": [
+      "find",
+      "grep",
+      "search",
+      "where",
+      "locate",
+      "list",
+      "show",
+      "read",
+      "explore",
+      "buscar",
+      "busque",
+      "busca",
+      "procurar",
+      "procure",
+      "procura",
+      "ler",
+      "leia",
+      "listar",
+      "liste",
+      "mostrar",
+      "mostre"
+    ],
+    "medium": [
+      "refactor",
+      "implement",
+      "add",
+      "write",
+      "fix",
+      "update",
+      "change",
+      "create",
+      "edit",
+      "rename",
+      "implementar",
+      "refatorar",
+      "adicionar",
+      "corrigir",
+      "atualizar",
+      "criar",
+      "editar",
+      "renomear",
+      "validar"
+    ],
+    "heavy": [
+      "design",
+      "architecture",
+      "debug",
+      "complex",
+      "explain",
+      "reason",
+      "analyze",
+      "optimize",
+      "quality",
+      "review",
+      "arquitetura",
+      "depurar",
+      "complexo",
+      "analisar",
+      "otimizar",
+      "qualidade",
+      "revisar",
+      "diagnosticar"
+    ]
+  },
+  "enforcement": {
+    "mode": "hard-block",
+    "trivialDirectAllowed": false
+  },
+  "routing": {
+    "strategy": "llm",
+    "selectorModel": "opencode/big-pickle",
+    "selectorTimeoutMs": 1200,
+    "selectorMaxTokens": 16
+  }
+}
